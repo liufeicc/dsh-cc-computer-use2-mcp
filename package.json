@@ -1,0 +1,28 @@
+{
+  "name": "@local/dsh-cc-computer-use2-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "把本地的 cc-computer-use2 MCP server（Weston/Xwayland）按 root agent 各挂一份：每个会话拥有独立的 Weston kiosk 窗口与私有 AT-SPI 总线",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

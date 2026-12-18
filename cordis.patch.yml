@@ -1,0 +1,34 @@
+# cc-computer-use2 MCP bundle：为每个 root agent 单独挂一份 MCP client。
+#
+# 不直接 insert @deepseek-ai/dsh-mcp-client 的原因与旧 cc-computer-use 插件相同：
+# mcp-client 挂在 profile 作用域时，整个 DSH 进程只会有一个 MCP server，所有会话
+# 会共用同一个 Weston 窗口、同一个主应用、同一个指针/焦点和同一张 ref 表。
+# 本包在 index.js 里监听 agent/created，在 root agent 自己的 agent.ctx 上挂载
+# mcp-client，因此每个会话各起一个 cc-computer-use2 进程。subagent 沿 scope 祖先链
+# 继承父会话工具，不单独起窗口。
+#
+# 字段说明（与 @deepseek-ai/dsh-mcp-client 的 stdio 配置同名，index.js 直接透传）：
+# - serverName 决定模型看到的工具前缀：
+#   mcp__cc-computer-use2__<原工具名>，例如 mcp__cc-computer-use2__get_ui_tree。
+# - command 指向 cc-computer-use2 工程当前 venv 里的 console script。换目录或重建 venv
+#   后要同步改这个绝对路径；也可以在 config.command 里换成自己的稳定启动器。
+# - DISPLAY 用宿主已有值，不写死 :1；cc-computer-use2 需要宿主 X11 才能创建 Weston
+#   的 X11 后端窗口。
+# - 工作区 MCP 开关由 @local/dsh-mcp-workspace-policy 管理：本插件加载后声明
+#   serverName=cc-computer-use2，未勾选的工作区不会启动 MCP 进程和 Weston 窗口。
+- insert:
+    - id: cc-cu2-per-agent
+      name: '@local/dsh-cc-computer-use2-mcp'
+      config:
+        serverName: cc-computer-use2
+        command: /home/liufei/data/claude-workspace/dsh/cc-computer-use2/.venv/bin/computer-use2-mcp
+        args: []
+        env:
+          DISPLAY: !!js process.env.DISPLAY
+          # 防止 ~/.local 下的包遮蔽 venv/系统依赖；与 cc-computer-use2 README 一致。
+          PYTHONNOUSERSITE: '1'
+          # 可在工作区插件配置里改成需要的尺寸；默认 1600x1000。
+          CC_CU_WESTON_SCREEN: '1600x1000'
+        # 按 agent 挂载时不能为 true：一个会话的 MCP 启动失败不应阻塞整个 DSH 会话
+        # 创建。失败只会让那个会话暂时缺少这批工具，并留下日志。
+        failOnStartupError: false

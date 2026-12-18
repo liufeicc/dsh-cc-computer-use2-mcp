@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "cc-computer-use2 (Weston)",
+    "description": "Mounts one cc-computer-use2 stdio MCP server per root session: each session gets its own Weston kiosk window, Xwayland app isolation and private AT-SPI bus, with a user take-over switch.",
+    "detail": "README.md"
+  }
+}
