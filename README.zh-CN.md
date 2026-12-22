@@ -78,7 +78,7 @@ subagent 与主 agent 协作同一个任务，应该看到父会话的工具。D
 3. 包内的 `@deepseek-ai/dsh-mcp-client` 通过 `node_modules` 软链解析；profile 的
    `@local` 软链由安装器建立。换机器或重装后按旧插件 README 的方式重建。
 
-本插件只负责挂载 MCP 进程；Weston/Xwayland、单主应用、用户接管按钮、截图
+本插件只负责挂载 MCP 进程；Weston/Xwayland、单主应用、用户接管图标栏、截图
 `include_mouse`、启动失败 fail-closed 等行为都在 cc-computer-use2 MCP server 内实现，
 详见 [cc-computer-use2 README](../cc-computer-use2/README.md)。
 

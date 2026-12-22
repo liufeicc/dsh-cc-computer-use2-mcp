@@ -52,7 +52,7 @@ computer-use tools.
 3. `@deepseek-ai/dsh-mcp-client` is resolved through the package-local `node_modules` symlink;
    the profile's `@local` link is created by the installer.
 
-Weston window lifetime, single primary app, takeover button, screenshot `include_mouse` and
+Weston window lifetime, single primary app, takeover icon rail, screenshot `include_mouse` and
 fail-closed startup are implemented inside cc-computer-use2; see the
 [cc-computer-use2 README](../cc-computer-use2/README.md).
 
